@@ -1,0 +1,858 @@
+{
+  "metadata": {
+    "project_name": "FoldingWagon V1",
+    "project_name_cn": "铝型材露营推车 / 儿童脚踏车共构原型",
+    "version": "1.0",
+    "authoring_mode": "script-generated deliverable package",
+    "units": "mm",
+    "notes": [
+      "首版原型优先验证 200 kg 额定载重、平板切换和儿童脚踏车重构。",
+      "本地环境无法直接创建 Onshape 云文档，因此输出一套可导入 Onshape 的参数、DXF、OBJ 和说明文件。",
+      "首版轻量化只发生在非主承力件，主承力件继续保留双 40x40 叠梁逻辑。"
+    ]
+  },
+  "parameters": {
+    "grid_mm": 40,
+    "payload_rating_kg": 200,
+    "static_test_kg": 300,
+    "dynamic_test_distance_km": 5,
+    "deck_length_mm": 1150,
+    "deck_width_mm": 700,
+    "deck_height_mm": 310,
+    "cargo_wall_height_mm": 260,
+    "overall_length_with_handle_mm": 1500,
+    "overall_width_mm": 880,
+    "handle_height_mm": 980,
+    "storage_length_mm": 1150,
+    "storage_width_mm": 280,
+    "storage_height_mm": 720,
+    "wheel_diameter_in": 20,
+    "tire_size": "20 x 2.125",
+    "front_hub_old_mm": 100,
+    "rear_hub_old_mm": 110,
+    "bike_wheelbase_mm": 860,
+    "bike_head_angle_deg": 69.5,
+    "bike_seat_angle_deg": 72.0,
+    "bike_saddle_height_min_mm": 580,
+    "bike_saddle_height_max_mm": 680,
+    "bike_handlebar_height_min_mm": 680,
+    "bike_handlebar_height_max_mm": 760,
+    "sheet_thickness_mm": 6,
+    "pin_diameter_mm": 10,
+    "main_fastener": "M8",
+    "secondary_fastener": "M6"
+  },
+  "profiles": [
+    {
+      "profile_id": "EU4040-8",
+      "name": "4040 欧标槽8铝型材",
+      "material": "6063-T5",
+      "area_cm2": 8.742,
+      "weight_kg_per_m": 2.36,
+      "unit_cost_cny_per_m": 56
+    },
+    {
+      "profile_id": "EU2040-8",
+      "name": "2040 欧标槽8铝型材",
+      "material": "6063-T5",
+      "area_cm2": 4.74,
+      "weight_kg_per_m": 1.28,
+      "unit_cost_cny_per_m": 34
+    },
+    {
+      "profile_id": "RT22.2",
+      "name": "22.2 x 2.0 圆管",
+      "material": "6061-T6",
+      "area_cm2": 1.79,
+      "weight_kg_per_m": 0.48,
+      "unit_cost_cny_per_m": 25
+    }
+  ],
+  "members": [
+    {
+      "part_no": "EX-01",
+      "name": "侧梁前段 / 自行车下管候选",
+      "profile_id": "EU4040-8",
+      "length_mm": 620,
+      "qty": 4,
+      "module": "左右侧边框",
+      "end_process": "两端90°切断",
+      "hole_schedule_id": "HS-01",
+      "hole_schedule": "两端距端面20 mm 各 2 x Ø8.5 通孔；中部拼接面距拼缝两侧各 20 mm 各 2 x Ø8.5。",
+      "shared_with_bike": true
+    },
+    {
+      "part_no": "EX-02",
+      "name": "侧梁后段 / 自行车上管候选",
+      "profile_id": "EU4040-8",
+      "length_mm": 530,
+      "qty": 4,
+      "module": "左右侧边框",
+      "end_process": "两端90°切断",
+      "hole_schedule_id": "HS-02",
+      "hole_schedule": "两端距端面20 mm 各 2 x Ø8.5 通孔；拼接端与侧板共孔。",
+      "shared_with_bike": true
+    },
+    {
+      "part_no": "EX-03",
+      "name": "前后桥横梁",
+      "profile_id": "EU4040-8",
+      "length_mm": 620,
+      "qty": 2,
+      "module": "前桥 / 后桥",
+      "end_process": "两端90°切断",
+      "hole_schedule_id": "HS-03",
+      "hole_schedule": "端部距端面20 mm 各 2 x Ø8.5；中心位 4 x Ø8.5 与转盘 / 甲板中梁连接。",
+      "shared_with_bike": false
+    },
+    {
+      "part_no": "EX-04",
+      "name": "中部甲板横梁",
+      "profile_id": "EU4040-8",
+      "length_mm": 620,
+      "qty": 1,
+      "module": "甲板模块",
+      "end_process": "两端90°切断",
+      "hole_schedule_id": "HS-04",
+      "hole_schedule": "端部距端面20 mm 各 2 x Ø8.5；上表面 6 x M6 铆螺母用于固定甲板。",
+      "shared_with_bike": false
+    },
+    {
+      "part_no": "EX-05",
+      "name": "中轴 / 头管塔段",
+      "profile_id": "EU4040-8",
+      "length_mm": 420,
+      "qty": 2,
+      "module": "童车重构模块",
+      "end_process": "两端90°切断",
+      "hole_schedule_id": "HS-05",
+      "hole_schedule": "距端面20 mm 2 x Ø8.5；一侧面中部 4 x Ø8.5 与中轴/头管适配板连接。",
+      "shared_with_bike": true
+    },
+    {
+      "part_no": "EX-06",
+      "name": "后叉基础段 / 折叠锁止横撑",
+      "profile_id": "EU4040-8",
+      "length_mm": 320,
+      "qty": 2,
+      "module": "童车重构模块",
+      "end_process": "两端90°切断",
+      "hole_schedule_id": "HS-06",
+      "hole_schedule": "距端面20 mm 2 x Ø8.5；外侧 2 x Ø8.5 与后掉耳板连接。",
+      "shared_with_bike": true
+    },
+    {
+      "part_no": "EX-07",
+      "name": "可折叠侧框上缘",
+      "profile_id": "EU2040-8",
+      "length_mm": 700,
+      "qty": 2,
+      "module": "甲板 / 围兜模块",
+      "end_process": "两端90°切断",
+      "hole_schedule_id": "HS-07",
+      "hole_schedule": "两端 1 x Ø8.5；中部 4 x Ø6.5 与围兜织带压条连接。",
+      "shared_with_bike": false
+    },
+    {
+      "part_no": "EX-08",
+      "name": "可折叠侧框立柱",
+      "profile_id": "EU2040-8",
+      "length_mm": 260,
+      "qty": 4,
+      "module": "甲板 / 围兜模块",
+      "end_process": "两端90°切断",
+      "hole_schedule_id": "HS-08",
+      "hole_schedule": "上端 1 x Ø8.5，下端 1 x Ø10 锁销孔。",
+      "shared_with_bike": false
+    },
+    {
+      "part_no": "EX-09",
+      "name": "拉杆侧臂 / 童车前叉腿",
+      "profile_id": "EU2040-8",
+      "length_mm": 560,
+      "qty": 2,
+      "module": "前桥 / 童车重构模块",
+      "end_process": "一端90°切断，一端 12°斜切",
+      "hole_schedule_id": "HS-09",
+      "hole_schedule": "直端 2 x Ø8.5 与转盘耳板连接；斜端 2 x Ø8.5 与前掉耳板连接。",
+      "shared_with_bike": true
+    },
+    {
+      "part_no": "EX-10",
+      "name": "座撑 / 推行手柄连杆",
+      "profile_id": "EU2040-8",
+      "length_mm": 360,
+      "qty": 2,
+      "module": "拉杆 / 童车重构模块",
+      "end_process": "一端90°切断，一端 15°斜切",
+      "hole_schedule_id": "HS-10",
+      "hole_schedule": "两端各 2 x Ø8.5；中部 1 x Ø10 锁销定位孔。",
+      "shared_with_bike": true
+    },
+    {
+      "part_no": "EX-11",
+      "name": "共用把横 / 推车横把",
+      "profile_id": "RT22.2",
+      "length_mm": 540,
+      "qty": 1,
+      "module": "拉杆 / 童车重构模块",
+      "end_process": "两端倒角",
+      "hole_schedule_id": "HS-11",
+      "hole_schedule": "中部 2 x Ø6.5 与夹块连接。",
+      "shared_with_bike": true
+    }
+  ],
+  "panels": [
+    {
+      "part_no": "PN-01",
+      "name": "蜂窝甲板左半片",
+      "material": "12 mm 铝蜂窝复合板",
+      "length_mm": 1150,
+      "width_mm": 350,
+      "thickness_mm": 12,
+      "qty": 1,
+      "weight_kg_each": 1.95,
+      "unit_cost_cny": 215
+    },
+    {
+      "part_no": "PN-02",
+      "name": "蜂窝甲板右半片",
+      "material": "12 mm 铝蜂窝复合板",
+      "length_mm": 1150,
+      "width_mm": 350,
+      "thickness_mm": 12,
+      "qty": 1,
+      "weight_kg_each": 1.95,
+      "unit_cost_cny": 215
+    }
+  ],
+  "plates": [
+    {
+      "part_no": "PL-001",
+      "name": "侧梁拼接腹板",
+      "material": "6061-T6",
+      "thickness_mm": 6,
+      "qty": 8,
+      "shape": "rect",
+      "width_mm": 190,
+      "height_mm": 80,
+      "holes": [
+        {"type": "circle", "x_mm": 20, "y_mm": 20, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 20, "y_mm": 60, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 55, "y_mm": 20, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 55, "y_mm": 60, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 135, "y_mm": 20, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 135, "y_mm": 60, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 170, "y_mm": 20, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 170, "y_mm": 60, "diameter_mm": 9}
+      ],
+      "usage": "4040 侧梁分段拼接，保持上下梁拼缝错开。"
+    },
+    {
+      "part_no": "PL-002",
+      "name": "侧边框端板",
+      "material": "6061-T6",
+      "thickness_mm": 6,
+      "qty": 4,
+      "shape": "rect",
+      "width_mm": 160,
+      "height_mm": 120,
+      "holes": [
+        {"type": "circle", "x_mm": 20, "y_mm": 20, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 20, "y_mm": 60, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 20, "y_mm": 100, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 80, "y_mm": 20, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 80, "y_mm": 100, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 140, "y_mm": 20, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 140, "y_mm": 60, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 140, "y_mm": 100, "diameter_mm": 9}
+      ],
+      "usage": "连接双层 4040 侧梁与前后桥横梁。"
+    },
+    {
+      "part_no": "PL-003",
+      "name": "角撑板",
+      "material": "6061-T6",
+      "thickness_mm": 6,
+      "qty": 8,
+      "shape": "polygon",
+      "points_mm": [[0, 0], [120, 0], [0, 120]],
+      "holes": [
+        {"type": "circle", "x_mm": 20, "y_mm": 20, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 60, "y_mm": 20, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 20, "y_mm": 60, "diameter_mm": 9}
+      ],
+      "usage": "桥模块、拉杆节点和童车主三角节点加强。"
+    },
+    {
+      "part_no": "PL-004",
+      "name": "前桥转盘上板",
+      "material": "6061-T6",
+      "thickness_mm": 6,
+      "qty": 1,
+      "shape": "rect",
+      "width_mm": 240,
+      "height_mm": 200,
+      "holes": [
+        {"type": "circle", "x_mm": 30, "y_mm": 40, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 210, "y_mm": 40, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 30, "y_mm": 160, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 210, "y_mm": 160, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 75, "y_mm": 60, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 165, "y_mm": 60, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 75, "y_mm": 140, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 165, "y_mm": 140, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 120, "y_mm": 100, "diameter_mm": 20}
+      ],
+      "usage": "与 6 寸转盘轴承和 kingpin 配合，形成第五轮转向上板。"
+    },
+    {
+      "part_no": "PL-005",
+      "name": "前桥转盘下板",
+      "material": "6061-T6",
+      "thickness_mm": 6,
+      "qty": 1,
+      "shape": "rect",
+      "width_mm": 240,
+      "height_mm": 200,
+      "holes": [
+        {"type": "circle", "x_mm": 30, "y_mm": 40, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 210, "y_mm": 40, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 30, "y_mm": 160, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 210, "y_mm": 160, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 75, "y_mm": 60, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 165, "y_mm": 60, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 75, "y_mm": 140, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 165, "y_mm": 140, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 120, "y_mm": 100, "diameter_mm": 20}
+      ],
+      "usage": "与桥横梁、拉杆耳板固定，形成第五轮转向下板。"
+    },
+    {
+      "part_no": "PL-006",
+      "name": "前轮掉耳板",
+      "material": "6061-T6",
+      "thickness_mm": 6,
+      "qty": 2,
+      "shape": "polygon",
+      "points_mm": [[0, 0], [115, 0], [115, 65], [80, 100], [0, 100]],
+      "holes": [
+        {"type": "circle", "x_mm": 20, "y_mm": 20, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 20, "y_mm": 80, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 55, "y_mm": 20, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 55, "y_mm": 80, "diameter_mm": 9},
+        {"type": "slot", "x_mm": 95, "y_mm": 50, "length_mm": 18, "width_mm": 10, "rotation_deg": 0}
+      ],
+      "usage": "露营车前轮与童车前轮共用，采用 10 mm 轴槽。"
+    },
+    {
+      "part_no": "PL-007",
+      "name": "后轮掉耳板",
+      "material": "6061-T6",
+      "thickness_mm": 6,
+      "qty": 2,
+      "shape": "polygon",
+      "points_mm": [[0, 0], [135, 0], [135, 70], [95, 120], [0, 120]],
+      "holes": [
+        {"type": "circle", "x_mm": 20, "y_mm": 20, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 20, "y_mm": 100, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 60, "y_mm": 20, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 60, "y_mm": 100, "diameter_mm": 9},
+        {"type": "slot", "x_mm": 108, "y_mm": 60, "length_mm": 28, "width_mm": 10, "rotation_deg": 0}
+      ],
+      "usage": "露营车后桥和童车后轮共用，预留链条张紧调整量。"
+    },
+    {
+      "part_no": "PL-008",
+      "name": "头管适配侧板",
+      "material": "6061-T6",
+      "thickness_mm": 6,
+      "qty": 2,
+      "shape": "polygon",
+      "points_mm": [[0, 0], [220, 0], [220, 90], [140, 90], [100, 120], [0, 120]],
+      "holes": [
+        {"type": "circle", "x_mm": 30, "y_mm": 25, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 30, "y_mm": 95, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 190, "y_mm": 25, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 190, "y_mm": 75, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 110, "y_mm": 60, "diameter_mm": 44}
+      ],
+      "usage": "把 44 mm 头管筒固定到 4040 + 2040 组合主三角。"
+    },
+    {
+      "part_no": "PL-009",
+      "name": "中轴适配侧板",
+      "material": "6061-T6",
+      "thickness_mm": 6,
+      "qty": 2,
+      "shape": "polygon",
+      "points_mm": [[0, 0], [220, 0], [220, 90], [150, 90], [120, 120], [0, 120]],
+      "holes": [
+        {"type": "circle", "x_mm": 30, "y_mm": 25, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 30, "y_mm": 95, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 190, "y_mm": 25, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 190, "y_mm": 75, "diameter_mm": 9},
+        {"type": "circle", "x_mm": 115, "y_mm": 62, "diameter_mm": 42}
+      ],
+      "usage": "固定 68 mm BSA 中轴壳，允许 EX-05/EX-06 重构成可骑童车。"
+    },
+    {
+      "part_no": "PL-010",
+      "name": "驻车锁拨片",
+      "material": "6061-T6",
+      "thickness_mm": 6,
+      "qty": 2,
+      "shape": "polygon",
+      "points_mm": [[0, 0], [140, 0], [140, 35], [95, 45], [0, 45]],
+      "holes": [
+        {"type": "circle", "x_mm": 18, "y_mm": 22.5, "diameter_mm": 10},
+        {"type": "circle", "x_mm": 115, "y_mm": 22.5, "diameter_mm": 8}
+      ],
+      "usage": "后桥驻车锁摇臂，配合棘爪锁止轮辐或制动鼓夹板。"
+    },
+    {
+      "part_no": "PL-011",
+      "name": "驻车锁棘爪板",
+      "material": "6061-T6",
+      "thickness_mm": 6,
+      "qty": 2,
+      "shape": "polygon",
+      "points_mm": [[0, 0], [82, 0], [82, 32], [30, 52], [0, 32]],
+      "holes": [
+        {"type": "circle", "x_mm": 15, "y_mm": 16, "diameter_mm": 10},
+        {"type": "circle", "x_mm": 62, "y_mm": 16, "diameter_mm": 8}
+      ],
+      "usage": "与驻车锁拨片配对使用。"
+    },
+    {
+      "part_no": "PL-012",
+      "name": "甲板铰接压条",
+      "material": "5052-H32",
+      "thickness_mm": 4,
+      "qty": 4,
+      "shape": "rect",
+      "width_mm": 150,
+      "height_mm": 40,
+      "holes": [
+        {"type": "circle", "x_mm": 15, "y_mm": 20, "diameter_mm": 7},
+        {"type": "circle", "x_mm": 55, "y_mm": 20, "diameter_mm": 7},
+        {"type": "circle", "x_mm": 95, "y_mm": 20, "diameter_mm": 7},
+        {"type": "circle", "x_mm": 135, "y_mm": 20, "diameter_mm": 7}
+      ],
+      "usage": "连接双片甲板的钢琴铰链和压条。"
+    },
+    {
+      "part_no": "PL-013",
+      "name": "侧框锁销耳板",
+      "material": "5052-H32",
+      "thickness_mm": 4,
+      "qty": 4,
+      "shape": "rect",
+      "width_mm": 80,
+      "height_mm": 50,
+      "holes": [
+        {"type": "circle", "x_mm": 20, "y_mm": 15, "diameter_mm": 7},
+        {"type": "circle", "x_mm": 20, "y_mm": 35, "diameter_mm": 7},
+        {"type": "circle", "x_mm": 60, "y_mm": 25, "diameter_mm": 10}
+      ],
+      "usage": "可折叠侧框与甲板模块的锁销接口。"
+    }
+  ],
+  "standard_parts": [
+    {
+      "part_no": "SP-001",
+      "name": "20寸前轮总成",
+      "spec": "36H, 100 mm OLD, 10 mm 实心轴, 双层铝圈",
+      "qty": 2,
+      "category": "轮组",
+      "unit_weight_kg": 1.95,
+      "unit_cost_cny": 165
+    },
+    {
+      "part_no": "SP-002",
+      "name": "20寸后轮总成",
+      "spec": "36H, 110 mm OLD, 单速自由轮花鼓, 10 mm 实心轴",
+      "qty": 2,
+      "category": "轮组",
+      "unit_weight_kg": 2.2,
+      "unit_cost_cny": 198
+    },
+    {
+      "part_no": "SP-003",
+      "name": "20 x 2.125 外胎",
+      "spec": "通勤 / 轻越野胎纹",
+      "qty": 4,
+      "category": "轮组",
+      "unit_weight_kg": 0.55,
+      "unit_cost_cny": 48
+    },
+    {
+      "part_no": "SP-004",
+      "name": "20寸内胎",
+      "spec": "美嘴，1.95-2.125",
+      "qty": 4,
+      "category": "轮组",
+      "unit_weight_kg": 0.18,
+      "unit_cost_cny": 16
+    },
+    {
+      "part_no": "SP-005",
+      "name": "6寸转盘轴承",
+      "spec": "150 x 150 bolt pattern lazy susan",
+      "qty": 1,
+      "category": "转向",
+      "unit_weight_kg": 1.25,
+      "unit_cost_cny": 78
+    },
+    {
+      "part_no": "SP-006",
+      "name": "Kingpin 销轴组件",
+      "spec": "20 mm 肩轴 + 尼龙锁紧螺母 + 推力垫片",
+      "qty": 1,
+      "category": "转向",
+      "unit_weight_kg": 0.65,
+      "unit_cost_cny": 68
+    },
+    {
+      "part_no": "SP-007",
+      "name": "68 mm BSA 中轴壳",
+      "spec": "钢制焊接壳，外径 40 mm",
+      "qty": 1,
+      "category": "童车专用",
+      "unit_weight_kg": 0.26,
+      "unit_cost_cny": 35
+    },
+    {
+      "part_no": "SP-008",
+      "name": "方孔中轴",
+      "spec": "68 x 113 mm",
+      "qty": 1,
+      "category": "童车专用",
+      "unit_weight_kg": 0.32,
+      "unit_cost_cny": 42
+    },
+    {
+      "part_no": "SP-009",
+      "name": "儿童单速曲柄组",
+      "spec": "127-140 mm 曲柄, 32T",
+      "qty": 1,
+      "category": "童车专用",
+      "unit_weight_kg": 0.82,
+      "unit_cost_cny": 95
+    },
+    {
+      "part_no": "SP-010",
+      "name": "单速飞轮",
+      "spec": "1/2 x 1/8, 16T",
+      "qty": 1,
+      "category": "童车专用",
+      "unit_weight_kg": 0.18,
+      "unit_cost_cny": 28
+    },
+    {
+      "part_no": "SP-011",
+      "name": "单速链条",
+      "spec": "1/2 x 1/8",
+      "qty": 1,
+      "category": "童车专用",
+      "unit_weight_kg": 0.36,
+      "unit_cost_cny": 32
+    },
+    {
+      "part_no": "SP-012",
+      "name": "V刹套件",
+      "spec": "前后刹 + 刹把 + 线管",
+      "qty": 1,
+      "category": "童车专用",
+      "unit_weight_kg": 0.72,
+      "unit_cost_cny": 86
+    },
+    {
+      "part_no": "SP-013",
+      "name": "1 1/8 碗组",
+      "spec": "外置或半隐藏型，适配 44 mm 头管",
+      "qty": 1,
+      "category": "童车专用",
+      "unit_weight_kg": 0.18,
+      "unit_cost_cny": 42
+    },
+    {
+      "part_no": "SP-014",
+      "name": "44 x 120 头管筒",
+      "spec": "铝合金或钢套筒",
+      "qty": 1,
+      "category": "童车专用",
+      "unit_weight_kg": 0.24,
+      "unit_cost_cny": 40
+    },
+    {
+      "part_no": "SP-015",
+      "name": "22.2 把立",
+      "spec": "BMX / 童车短把立",
+      "qty": 1,
+      "category": "童车专用",
+      "unit_weight_kg": 0.3,
+      "unit_cost_cny": 52
+    },
+    {
+      "part_no": "SP-016",
+      "name": "鞍座 + 座杆",
+      "spec": "27.2 x 250 mm 座杆",
+      "qty": 1,
+      "category": "童车专用",
+      "unit_weight_kg": 0.62,
+      "unit_cost_cny": 78
+    },
+    {
+      "part_no": "SP-017",
+      "name": "600D 围兜软包",
+      "spec": "PVC 涂层, 带魔术贴与排水孔",
+      "qty": 1,
+      "category": "软包件",
+      "unit_weight_kg": 1.2,
+      "unit_cost_cny": 180
+    },
+    {
+      "part_no": "SP-018",
+      "name": "M8 紧固件总包",
+      "spec": "M8x16 / M8x20 / M8x25 内六角 + 平垫 + 弹垫 + T螺母",
+      "qty": 1,
+      "category": "紧固件",
+      "unit_weight_kg": 2.1,
+      "unit_cost_cny": 220
+    },
+    {
+      "part_no": "SP-019",
+      "name": "M6 紧固件总包",
+      "spec": "M6x16 / M6x20 + 铆螺母 + 平垫",
+      "qty": 1,
+      "category": "紧固件",
+      "unit_weight_kg": 0.85,
+      "unit_cost_cny": 95
+    },
+    {
+      "part_no": "SP-020",
+      "name": "10 mm 弹簧锁销",
+      "spec": "有效长度 40-50 mm",
+      "qty": 8,
+      "category": "紧固件",
+      "unit_weight_kg": 0.05,
+      "unit_cost_cny": 12
+    },
+    {
+      "part_no": "SP-021",
+      "name": "钢琴铰链",
+      "spec": "不锈钢 1150 mm",
+      "qty": 1,
+      "category": "甲板",
+      "unit_weight_kg": 0.62,
+      "unit_cost_cny": 46
+    },
+    {
+      "part_no": "SP-022",
+      "name": "拉手护套",
+      "spec": "橡胶把套一对",
+      "qty": 1,
+      "category": "附件",
+      "unit_weight_kg": 0.1,
+      "unit_cost_cny": 20
+    }
+  ],
+  "fastener_nodes": [
+    {
+      "node_id": "A01",
+      "location": "侧梁拼接",
+      "fastener": "M8 x 20 + 平垫 + T螺母",
+      "qty_per_node": 8,
+      "node_count": 4,
+      "notes": "每个拼接点两块 PL-001，双面夹持。"
+    },
+    {
+      "node_id": "A02",
+      "location": "侧边框端板到桥横梁",
+      "fastener": "M8 x 20 + 平垫 + T螺母",
+      "qty_per_node": 8,
+      "node_count": 4,
+      "notes": "PL-002 与 EX-01 / EX-02 / EX-03 对接。"
+    },
+    {
+      "node_id": "A03",
+      "location": "桥横梁角撑节点",
+      "fastener": "M8 x 16 + 平垫 + T螺母",
+      "qty_per_node": 6,
+      "node_count": 4,
+      "notes": "PL-003 用于前桥、后桥和拉杆加强。"
+    },
+    {
+      "node_id": "A04",
+      "location": "转盘上/下板与桥横梁",
+      "fastener": "M8 x 20 + 平垫 + 尼龙锁紧螺母",
+      "qty_per_node": 8,
+      "node_count": 1,
+      "notes": "PL-004 / PL-005 与转盘轴承共孔。"
+    },
+    {
+      "node_id": "A05",
+      "location": "甲板到中梁",
+      "fastener": "M6 x 16 + 大平垫 + 铆螺母",
+      "qty_per_node": 12,
+      "node_count": 1,
+      "notes": "两片甲板共用 EX-04。"
+    },
+    {
+      "node_id": "A06",
+      "location": "侧框锁销节点",
+      "fastener": "10 mm 弹簧锁销",
+      "qty_per_node": 1,
+      "node_count": 4,
+      "notes": "用于货斗/平板切换。"
+    },
+    {
+      "node_id": "A07",
+      "location": "童车头管适配节点",
+      "fastener": "M8 x 20 + 平垫 + 尼龙锁紧螺母",
+      "qty_per_node": 8,
+      "node_count": 1,
+      "notes": "PL-008 固定 SP-014 头管筒。"
+    },
+    {
+      "node_id": "A08",
+      "location": "童车中轴适配节点",
+      "fastener": "M8 x 20 + 平垫 + 尼龙锁紧螺母",
+      "qty_per_node": 8,
+      "node_count": 1,
+      "notes": "PL-009 固定 SP-007 中轴壳。"
+    }
+  ],
+  "bike_mapping": [
+    {"wagon_parts": "EX-01 x1", "bike_role": "下管"},
+    {"wagon_parts": "EX-02 x1", "bike_role": "上管"},
+    {"wagon_parts": "EX-05 x1", "bike_role": "立管"},
+    {"wagon_parts": "EX-06 x2", "bike_role": "后下叉"},
+    {"wagon_parts": "EX-10 x2", "bike_role": "后上叉"},
+    {"wagon_parts": "EX-09 x2", "bike_role": "前叉腿"},
+    {"wagon_parts": "EX-11 x1 + SP-015", "bike_role": "把横 / 把立"},
+    {"wagon_parts": "PL-008 x2 + SP-014 + SP-013", "bike_role": "头管总成"},
+    {"wagon_parts": "PL-009 x2 + SP-007 + SP-008", "bike_role": "中轴总成"},
+    {"wagon_parts": "PL-006 x2 + SP-001 x1", "bike_role": "前轮安装"},
+    {"wagon_parts": "PL-007 x2 + SP-002 x1", "bike_role": "后轮安装"},
+    {"wagon_parts": "SP-009 / 010 / 011 / 012 / 016", "bike_role": "脚踏与制动系统"}
+  ],
+  "procurement_notes": [
+    {
+      "category": "铝型材",
+      "recommended_spec": "4040/2040 欧标槽8, 6063-T5, 原色阳极或喷砂氧化",
+      "china_keyword": "4040欧标铝型材 槽8 6063-T5",
+      "substitution_boundary": "允许 6063-T6 替代；不建议改成槽6，否则板件孔位全部变化。"
+    },
+    {
+      "category": "板件",
+      "recommended_spec": "6 mm 6061-T6 水切 / 激光切割；4 mm 5052-H32 用于薄压条",
+      "china_keyword": "6061-T6 铝板 激光切割 6mm",
+      "substitution_boundary": "PL-010 至 PL-013 可用 5052-H32；主承力板件不建议降到 5 mm。"
+    },
+    {
+      "category": "轮组",
+      "recommended_spec": "20寸 36H 实心轴，前 100 mm OLD / 后 110 mm OLD",
+      "china_keyword": "20寸 儿童车轮组 36孔 实心轴",
+      "substitution_boundary": "后轮可用 120 mm OLD，但需要垫片重配和掉耳改槽。"
+    },
+    {
+      "category": "转向",
+      "recommended_spec": "6寸工业转盘轴承 + 20 mm kingpin",
+      "china_keyword": "转盘轴承 150x150 kingpin",
+      "substitution_boundary": "可用 5 寸转盘轴承做轻量化版，但首版不建议。"
+    },
+    {
+      "category": "童车专用件",
+      "recommended_spec": "68 mm BSA + 方孔中轴 + 127-140 mm 曲柄 + V刹",
+      "china_keyword": "20寸 儿童自行车 单速 曲柄 V刹",
+      "substitution_boundary": "可改为碟刹，但会额外增加法兰与夹器座。"
+    }
+  ],
+  "validation_tests": [
+    {
+      "test_id": "VT-01",
+      "title": "静载挠度测试",
+      "setup": "平板模式，整车支撑在四轮上，均布载荷 300 kg 保持 10 min。",
+      "acceptance": "卸载后永久变形 <= 2 mm；无锁销脱出，无板件屈曲。"
+    },
+    {
+      "test_id": "VT-02",
+      "title": "动态拖行测试",
+      "setup": "200 kg 载荷，草地 + 碎石混合路面，5 km/h 步行速度累计 5 km。",
+      "acceptance": "无桥模块松旷、无孔位滑移、无轮轴变形、转盘无卡滞。"
+    },
+    {
+      "test_id": "VT-03",
+      "title": "货斗/平板切换测试",
+      "setup": "从货斗模式切换到平板模式，不使用工具。",
+      "acceptance": "2 min 内完成，侧框锁销可单手插拔。"
+    },
+    {
+      "test_id": "VT-04",
+      "title": "收纳拆解测试",
+      "setup": "从工作模式拆成收纳包，允许使用 1 把内六角。",
+      "acceptance": "8 min 内完成，拆下零件不超过 4 个大模块。"
+    },
+    {
+      "test_id": "VT-05",
+      "title": "童车试骑测试",
+      "setup": "40-50 kg 骑行载荷，平路与轻碎石低速骑行。",
+      "acceptance": "能完成起步、转向、停车；不得掉链、刹车失效或头管松旷。"
+    }
+  ],
+  "risk_register": [
+    {
+      "risk_id": "R-01",
+      "severity": "高",
+      "topic": "前桥转盘与大轮组合导致转向回正慢",
+      "mitigation": "首版保持转盘中心高度低于平台面 70 mm，并限制最大转角到约 65°。"
+    },
+    {
+      "risk_id": "R-02",
+      "severity": "高",
+      "topic": "双 4040 侧梁分段拼接处局部挠度高于预期",
+      "mitigation": "拼缝必须上下错开；PL-001 双面夹持；首版静载后优先检查拼缝永久变形。"
+    },
+    {
+      "risk_id": "R-03",
+      "severity": "中",
+      "topic": "童车模式整备重量偏高",
+      "mitigation": "首版接受 16-18 kg 原型重量，二版再把部分 4040 改为 2040 或异形板梁。"
+    },
+    {
+      "risk_id": "R-04",
+      "severity": "中",
+      "topic": "后轮驻车锁方案对不同花鼓兼容性不足",
+      "mitigation": "先按实心轴单速花鼓做驻车耳板；采购轮组时锁定同一花鼓规格。"
+    },
+    {
+      "risk_id": "R-05",
+      "severity": "中",
+      "topic": "国内现货 20寸后轮的 OLD 可能偏 120 mm",
+      "mitigation": "采购阶段优先确认花鼓 OLD；若改 120 mm，同步修改 PL-007 槽位与桥间距垫片。"
+    }
+  ],
+  "onshape_guidance": {
+    "variables": [
+      {"name": "#deckLength", "expression": "1150 mm", "description": "平板有效长度"},
+      {"name": "#deckWidth", "expression": "700 mm", "description": "平板有效宽度"},
+      {"name": "#deckHeight", "expression": "310 mm", "description": "甲板离地"},
+      {"name": "#wheelDia", "expression": "508 mm", "description": "20寸轮外径近似值"},
+      {"name": "#sideBeamGap", "expression": "40 mm", "description": "双4040叠梁中心距"},
+      {"name": "#cargoWallHeight", "expression": "260 mm", "description": "围兜高度"},
+      {"name": "#bikeWheelbase", "expression": "860 mm", "description": "童车轴距"},
+      {"name": "#headAngle", "expression": "69.5 deg", "description": "头管角"},
+      {"name": "#seatAngle", "expression": "72 deg", "description": "立管角"}
+    ],
+    "feature_order": [
+      "建立全局变量和基准草图",
+      "在 Part Studio 1 建双 4040 侧梁骨架与前后桥骨架",
+      "在 Part Studio 2 建 6 mm 板件草图，并直接导入 DXF 对照",
+      "在 Part Studio 3 建甲板与侧框",
+      "创建 Assembly，插入四套配置：Cargo / Flatbed / Folded / KidsBike",
+      "对四套配置分别出 exploded view 和 BOM"
+    ]
+  }
+}

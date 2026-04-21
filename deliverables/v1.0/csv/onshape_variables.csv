@@ -1,0 +1,10 @@
+﻿name,expression,description
+#deckLength,1150 mm,平板有效长度
+#deckWidth,700 mm,平板有效宽度
+#deckHeight,310 mm,甲板离地
+#wheelDia,508 mm,20寸轮外径近似值
+#sideBeamGap,40 mm,双4040叠梁中心距
+#cargoWallHeight,260 mm,围兜高度
+#bikeWheelbase,860 mm,童车轴距
+#headAngle,69.5 deg,头管角
+#seatAngle,72 deg,立管角

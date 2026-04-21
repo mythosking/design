@@ -1,0 +1,65 @@
+{
+  "project": "FoldingWagon V1",
+  "version": "1.0",
+  "generated_on": "2026-04-21",
+  "files": {
+    "csv": [
+      "bom.csv",
+      "cut_list.csv",
+      "drawing_index.csv",
+      "fastener_matrix.csv",
+      "mode_weights.csv",
+      "onshape_variables.csv",
+      "parameters.csv",
+      "plate_catalog.csv",
+      "procurement.csv",
+      "subassemblies.csv",
+      "weight_cost_summary.csv"
+    ],
+    "xlsx": [
+      "FoldingWagon_V1_DataPack.xlsx"
+    ],
+    "dxf": [
+      "PL-001_侧梁拼接腹板.dxf",
+      "PL-002_侧边框端板.dxf",
+      "PL-003_角撑板.dxf",
+      "PL-004_前桥转盘上板.dxf",
+      "PL-005_前桥转盘下板.dxf",
+      "PL-006_前轮掉耳板.dxf",
+      "PL-007_后轮掉耳板.dxf",
+      "PL-008_头管适配侧板.dxf",
+      "PL-009_中轴适配侧板.dxf",
+      "PL-010_驻车锁拨片.dxf",
+      "PL-011_驻车锁棘爪板.dxf",
+      "PL-012_甲板铰接压条.dxf",
+      "PL-013_侧框锁销耳板.dxf",
+      "PLATE_NESTING_SUGGESTION_1500x1000.dxf"
+    ],
+    "pdf": [
+      "FoldingWagon_V1_Manufacturing_Pack.pdf",
+      "FoldingWagon_V1_Overview.pdf",
+      "FoldingWagon_V1_Verification_Plan.pdf"
+    ],
+    "cad": [
+      "cargo_mode.obj",
+      "flatbed_mode.obj",
+      "folded_mode.obj",
+      "kids_bike_mode.obj"
+    ],
+    "docs": [
+      "assembly_switching_instructions.md",
+      "design_spec.md",
+      "drawing_index.md",
+      "kids_bike_mapping.md",
+      "onshape_build_guide.md",
+      "risk_register.md",
+      "subassembly_breakdown.md",
+      "validation_plan.md"
+    ]
+  },
+  "totals": {
+    "bom_rows": 48,
+    "estimated_total_weight_kg": 59.278,
+    "estimated_total_cost_cny": 4176.04
+  }
+}
